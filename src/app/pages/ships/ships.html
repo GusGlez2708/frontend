@@ -1,0 +1,87 @@
+<div class="ships">
+  <!-- Header -->
+  <header class="ships__header">
+    <div class="ships__header-content">
+      <h1 class="ships__logo">StarFleet</h1>
+      
+      <div class="ships__search">
+        <input
+          type="text"
+          [(ngModel)]="searchQuery"
+          (input)="onSearch()"
+          placeholder="Buscar naves..."
+          class="ships__search-input"
+        />
+      </div>
+
+      <nav class="ships__nav">
+        <a routerLink="/ships" class="ships__nav-link ships__nav-link--active">Naves</a>
+        <a routerLink="/missions" class="ships__nav-link">Misiones</a>
+        <a routerLink="/profile" class="ships__nav-link">Perfil</a>
+        <button class="ships__logout" (click)="logout()">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <div class="ships__filters">
+    <div class="ships__filters-content">
+      <label class="ships__filter">
+        <span>Clase de Nave:</span>
+        <select [(ngModel)]="selectedClass" (change)="onClassChange()" class="ships__filter-select">
+          <option value="">Todas</option>
+          <option *ngFor="let shipClass of shipClasses" [value]="shipClass">{{ shipClass }}</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="ships__loading">
+    <div class="ships__loading-spinner"></div>
+    <p>Cargando naves...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="ships__error">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadShips()">Reintentar</button>
+  </div>
+
+  <!-- Ships Grid -->
+  <div *ngIf="!isLoading && !errorMessage" class="ships__content">
+    <div *ngIf="filteredShips.length === 0" class="ships__empty">
+      <p>No se encontraron naves</p>
+    </div>
+
+    <div *ngIf="filteredShips.length > 0" class="ships__grid">
+      <div *ngFor="let ship of filteredShips" class="ship-card">
+        <div class="ship-card__poster">
+          <img 
+            [src]="ship.image_url || 'https://via.placeholder.com/300x450?text=Sin+Imagen'" 
+            [alt]="ship.name"
+            class="ship-card__image"
+            (error)="onImageError($event)"
+            loading="lazy"
+          />
+          <div class="ship-card__overlay">
+            <button class="ship-card__btn" [routerLink]="['/ships', ship.id]">Ver detalles</button>
+          </div>
+        </div>
+        
+        <div class="ship-card__info">
+          <h3 class="ship-card__title">{{ ship.name }}</h3>
+          
+          <div class="ship-card__meta">
+            <span class="ship-card__model">{{ ship.model }}</span>
+            <span class="ship-card__class">{{ ship.class }}</span>
+          </div>
+          
+          <div class="ship-card__commander">
+            Comandante: {{ ship.commander }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

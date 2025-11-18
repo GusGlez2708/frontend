@@ -1,0 +1,137 @@
+<div class="ship-detail">
+  <!-- Header -->
+  <header class="ship-detail__header">
+    <div class="ship-detail__header-content">
+      <button class="ship-detail__back" (click)="goBack()">
+        ← Volver
+      </button>
+      <h1 class="ship-detail__logo">StarFleet</h1>
+      <nav class="ship-detail__nav">
+        <a routerLink="/ships" class="ship-detail__nav-link">Naves</a>
+        <a routerLink="/missions" class="ship-detail__nav-link">Misiones</a>
+        <a routerLink="/profile" class="ship-detail__nav-link">Perfil</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="ship-detail__loading">
+    <p>Cargando nave...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="errorMessage && !isLoading" class="ship-detail__error">
+    <p>{{ errorMessage }}</p>
+    <button (click)="loadShipDetail()">Reintentar</button>
+  </div>
+
+  <!-- Ship Content -->
+  <div *ngIf="ship && !isLoading" class="ship-detail__content">
+    <!-- Hero Section -->
+    <div class="ship-detail__hero">
+      <div class="ship-detail__hero-bg" [style.background-image]="'url(' + (ship.image_url || 'https://via.placeholder.com/1920x1080') + ')'"></div>
+      <div class="ship-detail__hero-overlay"></div>
+      
+      <div class="ship-detail__hero-content">
+        <div class="ship-detail__poster">
+          <img 
+            [src]="ship.image_url || 'https://via.placeholder.com/300x450?text=Sin+Imagen'" 
+            [alt]="ship.name"
+          />
+        </div>
+        
+        <div class="ship-detail__info">
+          <h1 class="ship-detail__title">{{ ship.name }}</h1>
+          
+          <div class="ship-detail__meta">
+            <span class="ship-detail__model">{{ ship.model }}</span>
+            <span class="ship-detail__class">{{ ship.class }}</span>
+            <span class="ship-detail__commander">Comandante: {{ ship.commander }}</span>
+          </div>
+          
+          <p class="ship-detail__description">Tripulación: {{ ship.crew }}</p>
+          <p class="ship-detail__description">Pasajeros: {{ ship.passengers }}</p>
+          <p class="ship-detail__description">Capacidad de Carga: {{ ship.cargo_capacity }}</p>
+          <p class="ship-detail__description">Clasificación de Hiperpropulsor: {{ ship.hyperdrive_rating }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Conquered Planets Section -->
+    <div class="ship-detail__planets-section">
+      <div class="ship-detail__planets-container">
+        <h2 class="ship-detail__section-title">Planetas Conquistados</h2>
+        
+        <!-- New Planet Form -->
+        <div class="ship-detail__new-planet">
+          <h3>{{ editingPlanetId ? 'Editar registro de planeta' : 'Registrar nuevo planeta' }}</h3>
+          
+          <input 
+            [(ngModel)]="newPlanetName"
+            placeholder="Nombre del planeta..."
+            class="ship-detail__planet-input"
+          />
+          
+          <textarea 
+            [(ngModel)]="newPlanetStatusNotes"
+            placeholder="Notas sobre el estado del planeta (ej. 'Rebeldes alzándose', 'Tranquilo')..."
+            class="ship-detail__planet-textarea"
+            rows="4"
+          ></textarea>
+          
+          <div class="ship-detail__planet-actions">
+            <button 
+              (click)="submitConqueredPlanet()"
+              [disabled]="!newPlanetName.trim() || !newPlanetStatusNotes.trim() || isSubmittingPlanet"
+              class="ship-detail__submit-planet">
+              {{ isSubmittingPlanet ? 'Enviando...' : (editingPlanetId ? 'Actualizar planeta' : 'Registrar planeta') }}
+            </button>
+            
+            <button 
+              *ngIf="editingPlanetId"
+              (click)="cancelEditPlanet()"
+              class="ship-detail__cancel-planet">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+        <!-- Conquered Planets List -->
+        <div class="ship-detail__planets-list">
+          <div *ngIf="conqueredPlanets.length === 0" class="ship-detail__no-planets">
+            <p>Aún no hay planetas registrados para esta nave. ¡Sé el primero en registrar uno!</p>
+          </div>
+          
+          <div *ngFor="let planet of conqueredPlanets" class="ship-detail__planet" [class.ship-detail__planet--mine]="isMyPlanet(planet)">
+            <div class="ship-detail__planet-header">
+              <div class="ship-detail__planet-info">
+                <span class="ship-detail__planet-name">
+                  {{ planet.name }}
+                  <span *ngIf="isMyPlanet(planet)" class="ship-detail__planet-badge">Tú</span>
+                </span>
+                <span class="ship-detail__planet-author">Registrado por: {{ planet.username || 'Usuario Desconocido' }}</span>
+              </div>
+              
+              <div *ngIf="isMyPlanet(planet)" class="ship-detail__planet-actions-btn">
+                <button 
+                  class="ship-detail__planet-edit"
+                  (click)="editConqueredPlanet(planet)"
+                  title="Editar planeta">
+                  ✏️
+                </button>
+                <button 
+                  class="ship-detail__planet-delete"
+                  (click)="deleteConqueredPlanet(planet)"
+                  title="Eliminar planeta">
+                  🗑️
+                </button>
+              </div>
+            </div>
+            <p class="ship-detail__planet-notes">{{ planet.status_notes }}</p>
+            <span class="ship-detail__planet-date">{{ planet.created_at | date:'short' }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

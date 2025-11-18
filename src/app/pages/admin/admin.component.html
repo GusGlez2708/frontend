@@ -1,0 +1,278 @@
+<div class="admin">
+  <!-- Header -->
+  <header class="admin__header">
+    <div class="admin__header-content">
+      <h1 class="admin__logo">StarFleet Admin</h1>
+
+      <nav class="admin__nav">
+        <a routerLink="/ships" class="admin__nav-link">Ver sitio</a>
+        <a routerLink="/profile" class="admin__nav-link">Mi perfil</a>
+        <button class="admin__logout" (click)="logout()">Salir</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Sidebar -->
+  <div class="admin__layout">
+    <aside class="admin__sidebar">
+      <button 
+        class="admin__menu-item" 
+        [class.admin__menu-item--active]="currentView === 'dashboard'"
+        (click)="switchView('dashboard')">
+        <span class="admin__menu-icon">📊</span>
+        Dashboard
+      </button>
+      <button 
+        class="admin__menu-item" 
+        [class.admin__menu-item--active]="currentView === 'ships'"
+        (click)="switchView('ships')">
+        <span class="admin__menu-icon">🚀</span>
+        Naves
+      </button>
+      <button 
+        class="admin__menu-item" 
+        [class.admin__menu-item--active]="currentView === 'users'"
+        (click)="switchView('users')">
+        <span class="admin__menu-icon">👥</span>
+        Usuarios
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin__main">
+      
+      <!-- Dashboard View -->
+      <div *ngIf="currentView === 'dashboard'" class="admin__view">
+        <h2 class="admin__title">Dashboard</h2>
+        
+        <div class="admin__stats">
+          <div class="admin__stat-card">
+            <div class="admin__stat-icon">🚀</div>
+            <div class="admin__stat-info">
+              <span class="admin__stat-value">{{ stats.totalShips }}</span>
+              <span class="admin__stat-label">Naves</span>
+            </div>
+          </div>
+
+          <div class="admin__stat-card">
+            <div class="admin__stat-icon">👥</div>
+            <div class="admin__stat-info">
+              <span class="admin__stat-value">{{ stats.totalUsers }}</span>
+              <span class="admin__stat-label">Usuarios</span>
+            </div>
+          </div>
+
+          <div class="admin__stat-card">
+            <div class="admin__stat-icon">🎯</div>
+            <div class="admin__stat-info">
+              <span class="admin__stat-value">{{ stats.totalMissions }}</span>
+              <span class="admin__stat-label">Misiones</span>
+            </div>
+          </div>
+
+          <div class="admin__stat-card">
+            <div class="admin__stat-icon">🪐</div>
+            <div class="admin__stat-info">
+              <span class="admin__stat-value">{{ stats.totalConqueredPlanets }}</span>
+              <span class="admin__stat-label">Planetas Conquistados</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ships View -->
+      <div *ngIf="currentView === 'ships'" class="admin__view">
+        <div class="admin__view-header">
+          <h2 class="admin__title">Gestión de Naves</h2>
+          <button class="admin__btn admin__btn--primary" (click)="openShipForm()">
+            + Nueva Nave
+          </button>
+        </div>
+
+        <div class="admin__table-container">
+          <table class="admin__table">
+            <thead>
+              <tr>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Modelo</th>
+                <th>Clase</th>
+                <th>Comandante</th>
+                <th>Tripulación</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let ship of ships">
+                <td>
+                  <img [src]="ship.image_url || 'https://via.placeholder.com/50x50?text=Sin+Imagen'" [alt]="ship.name" class="admin__ship-image" />
+                </td>
+                <td class="admin__ship-name">{{ ship.name }}</td>
+                <td>{{ ship.model }}</td>
+                <td>{{ ship.class }}</td>
+                <td>{{ ship.commander }}</td>
+                <td>{{ ship.crew }}</td>
+                <td>
+                  <div class="admin__actions">
+                    <button class="admin__btn admin__btn--small" (click)="openShipForm(ship)">
+                      Editar
+                    </button>
+                    <button 
+                      class="admin__btn admin__btn--small admin__btn--danger" 
+                      (click)="deleteShip(ship)"
+                      [disabled]="deletingShipId === ship.id">
+                      {{ deletingShipId === ship.id ? 'Eliminando...' : 'Eliminar' }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Users View -->
+      <div *ngIf="currentView === 'users'" class="admin__view">
+        <h2 class="admin__title">Gestión de Usuarios</h2>
+
+        <div class="admin__table-container">
+          <table class="admin__table">
+            <thead>
+              <tr>
+                <th>Usuario</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Fecha de registro</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of users" [class.admin__user-banned]="user.banned">
+                <td>
+                  <div class="admin__user-info">
+                    <div class="admin__user-avatar">
+                      {{ user.username.charAt(0).toUpperCase() }}
+                    </div>
+                    <span class="admin__username">{{ user.username }}</span>
+                  </div>
+                </td>
+                <td>
+                  <span class="admin__role-badge" [class.admin__role-badge--admin]="user.rol === 'admin'">
+                    {{ user.rol === 'admin' ? 'Administrador' : 'Usuario' }}
+                  </span>
+                </td>
+                <td>
+                  <span class="admin__status-badge" [class.admin__status-badge--banned]="user.banned">
+                    {{ user.banned ? '🚫 Baneado' : '✅ Activo' }}
+                  </span>
+                </td>
+                <td>{{ user.created_at | date:'short' }}</td>
+                <td>
+                  <div class="admin__actions">
+                    <select 
+                      class="admin__role-select"
+                      [value]="user.rol"
+                      (change)="changeUserRole(user, $any($event.target).value)">
+                      <option value="user">Usuario</option>
+                      <option value="admin">Admin</option>
+                    </select>
+                    <button 
+                      class="admin__btn admin__btn--small"
+                      [class.admin__btn--danger]="!user.banned"
+                      [class.admin__btn--success]="user.banned"
+                      (click)="toggleUserBan(user)">
+                      {{ user.banned ? 'Desbanear' : 'Banear' }}
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Ship Form Modal -->
+  <div *ngIf="showShipForm" class="admin__modal" (click)="closeShipForm()">
+    <div class="admin__modal-content" (click)="$event.stopPropagation()">
+      <div class="admin__modal-header">
+        <h3>{{ editingShip ? 'Editar Nave' : 'Nueva Nave' }}</h3>
+        <button class="admin__modal-close" (click)="closeShipForm()">×</button>
+      </div>
+
+      <form class="admin__form" (ngSubmit)="saveShip()">
+        <div class="admin__form-group">
+          <label>Nombre *</label>
+          <input type="text" [(ngModel)]="shipForm.name" name="name" required />
+        </div>
+
+        <div class="admin__form-group">
+          <label>Modelo</label>
+          <input type="text" [(ngModel)]="shipForm.model" name="model" />
+        </div>
+
+        <div class="admin__form-group">
+          <label>Fabricante</label>
+          <input type="text" [(ngModel)]="shipForm.manufacturer" name="manufacturer" />
+        </div>
+
+        <div class="admin__form-row">
+          <div class="admin__form-group">
+            <label>Clase</label>
+            <select [(ngModel)]="shipForm.class" name="class">
+              <option *ngFor="let shipClass of shipClasses" [value]="shipClass">{{ shipClass }}</option>
+            </select>
+          </div>
+
+          <div class="admin__form-group">
+            <label>Comandante *</label>
+            <input type="text" [(ngModel)]="shipForm.commander" name="commander" required />
+          </div>
+        </div>
+
+        <div class="admin__form-row">
+          <div class="admin__form-group">
+            <label>Tripulación</label>
+            <input type="number" [(ngModel)]="shipForm.crew" name="crew" min="0" />
+          </div>
+          <div class="admin__form-group">
+            <label>Pasajeros</label>
+            <input type="number" [(ngModel)]="shipForm.passengers" name="passengers" min="0" />
+          </div>
+        </div>
+
+        <div class="admin__form-row">
+          <div class="admin__form-group">
+            <label>Capacidad de Carga (kg)</label>
+            <input type="number" [(ngModel)]="shipForm.cargo_capacity" name="cargo_capacity" min="0" />
+          </div>
+          <div class="admin__form-group">
+            <label>Clasificación de Hiperpropulsor</label>
+            <input type="text" [(ngModel)]="shipForm.hyperdrive_rating" name="hyperdrive_rating" />
+          </div>
+        </div>
+
+        <div class="admin__form-group">
+          <label>Costo en Créditos</label>
+          <input type="number" [(ngModel)]="shipForm.cost_in_credits" name="cost_in_credits" min="0" />
+        </div>
+
+        <div class="admin__form-group">
+          <label>URL de Imagen</label>
+          <input type="url" [(ngModel)]="shipForm.image_url" name="image_url" placeholder="https://..." />
+        </div>
+
+        <div class="admin__form-actions">
+          <button type="button" class="admin__btn admin__btn--secondary" (click)="closeShipForm()">
+            Cancelar
+          </button>
+          <button type="submit" class="admin__btn admin__btn--primary" [disabled]="isSavingShip">
+            {{ isSavingShip ? 'Guardando...' : (editingShip ? 'Actualizar' : 'Crear') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

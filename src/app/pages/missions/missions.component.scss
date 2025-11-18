@@ -1,0 +1,360 @@
+.missions {
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
+// Header (igual que ships)
+.missions__header {
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.missions__header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.missions__logo {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+  white-space: nowrap;
+}
+
+.missions__search {
+  flex: 1;
+  max-width: 500px;
+}
+
+.missions__search-input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.missions__search-input:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+}
+
+.missions__nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.missions__nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  white-space: nowrap;
+}
+
+.missions__nav-link:hover {
+  color: var(--color-text-main);
+}
+
+.missions__nav-link--active {
+  color: var(--color-accent-primary);
+}
+
+.missions__logout {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-secondary);
+}
+
+.missions__logout:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+  background: transparent;
+  box-shadow: none;
+}
+
+// Content
+.missions__content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.missions__loading,
+.missions__error {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--color-text-secondary);
+}
+
+.missions__loading-spinner {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1rem;
+  border: 4px solid var(--color-border-soft);
+  border-top-color: var(--color-accent-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.missions__error button {
+  margin-top: 1rem;
+}
+
+// New Mission Form
+.missions__new-mission {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 3rem;
+}
+
+.missions__new-mission h3 {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  color: var(--color-text-main);
+}
+
+.missions__mission-input,
+.missions__mission-textarea,
+.missions__mission-select {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.missions__mission-textarea {
+  resize: vertical;
+}
+
+.missions__mission-input:focus,
+.missions__mission-textarea:focus,
+.missions__mission-select:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+}
+
+.missions__form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.missions__form-row > label {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.missions__mission-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.missions__submit-mission {
+  padding: 0.75rem 2rem;
+  flex: 1;
+}
+
+.missions__cancel-mission {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-secondary);
+}
+
+.missions__cancel-mission:hover {
+  border-color: var(--color-text-main);
+  color: var(--color-text-main);
+  background: transparent;
+  box-shadow: none;
+}
+
+// Missions List Section
+.missions__list-section {
+  margin-top: 3rem;
+}
+
+.missions__list-section h2 {
+  margin: 0 0 2rem;
+  font-size: 1.8rem;
+  color: var(--color-text-main);
+}
+
+.missions__empty {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-text-secondary);
+}
+
+// Missions Grid
+.missions__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+// Mission Card
+.mission-card {
+  background: var(--color-bg-card);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid var(--color-border-soft);
+  display: flex;
+  flex-direction: column;
+}
+
+.mission-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.mission-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-border-soft);
+}
+
+.mission-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text-main);
+}
+
+.mission-card__status {
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--color-text-secondary);
+  color: var(--color-bg-main);
+}
+
+.mission-card__status--completed {
+  background: #28a745; /* Verde para completado */
+  color: white;
+}
+
+.mission-card__description {
+  padding: 1rem;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  flex-grow: 1;
+}
+
+.mission-card__meta {
+  padding: 0 1rem 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-disabled);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mission-card__ship,
+.mission-card__commander,
+.mission-card__due-date {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mission-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid var(--color-border-soft);
+}
+
+.mission-card__btn {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+
+.mission-card__btn--edit {
+  background: transparent;
+  border: 1px solid var(--color-accent-primary);
+  color: var(--color-accent-primary);
+}
+
+.mission-card__btn--edit:hover {
+  background: var(--color-accent-primary);
+  color: var(--color-text-main);
+}
+
+.mission-card__btn--delete {
+  background: transparent;
+  border: 1px solid #dc3545; /* Rojo para eliminar */
+  color: #dc3545;
+}
+
+.mission-card__btn--delete:hover {
+  background: #dc3545;
+  color: white;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .missions__header-content {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .missions__search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .missions__nav {
+    gap: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .missions__grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .missions__form-row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

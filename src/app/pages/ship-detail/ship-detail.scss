@@ -1,0 +1,372 @@
+.ship-detail {
+  min-height: 100vh;
+  background: var(--color-bg-main);
+}
+
+// Header
+.ship-detail__header {
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border-soft);
+  padding: 1rem 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.ship-detail__header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.ship-detail__back {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-main);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ship-detail__back:hover {
+  border-color: var(--color-accent-primary);
+  color: var(--color-accent-primary);
+  background: transparent;
+  box-shadow: none;
+}
+
+.ship-detail__logo {
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-accent-primary);
+}
+
+.ship-detail__nav {
+  margin-left: auto;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.ship-detail__nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.ship-detail__nav-link:hover {
+  color: var(--color-text-main);
+}
+
+// Loading & Error
+.ship-detail__loading,
+.ship-detail__error {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--color-text-secondary);
+}
+
+.ship-detail__error button {
+  margin-top: 1rem;
+}
+
+// Hero Section
+.ship-detail__hero {
+  position: relative;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ship-detail__hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(20px);
+  transform: scale(1.1);
+}
+
+.ship-detail__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(18, 18, 18, 0.95), rgba(18, 18, 18, 0.7));
+}
+
+.ship-detail__hero-content {
+  position: relative;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  display: flex;
+  gap: 3rem;
+  width: 100%;
+}
+
+.ship-detail__poster {
+  flex-shrink: 0;
+  width: 300px;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+}
+
+.ship-detail__poster img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.ship-detail__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ship-detail__title {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.ship-detail__meta {
+  display: flex;
+  gap: 1.5rem;
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.ship-detail__description {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  max-width: 800px;
+}
+
+// Conquered Planets Section
+.ship-detail__planets-section {
+  background: var(--color-bg-main);
+  padding: 3rem 0;
+}
+
+.ship-detail__planets-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.ship-detail__section-title {
+  margin: 0 0 2rem;
+  font-size: 1.8rem;
+  color: var(--color-text-main);
+}
+
+// New Planet Form
+.ship-detail__new-planet {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 1rem;
+  padding: 2rem;
+  margin-bottom: 3rem;
+}
+
+.ship-detail__new-planet h3 {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  color: var(--color-text-main);
+}
+
+.ship-detail__planet-input,
+.ship-detail__planet-textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-main);
+  color: var(--color-text-main);
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.ship-detail__planet-input:focus,
+.ship-detail__planet-textarea:focus {
+  outline: none;
+  border-color: var(--color-accent-primary);
+}
+
+.ship-detail__planet-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.ship-detail__submit-planet {
+  padding: 0.75rem 2rem;
+  flex: 1;
+}
+
+.ship-detail__cancel-planet {
+  padding: 0.75rem 2rem;
+  background: transparent;
+  border: 1px solid var(--color-border-soft);
+  color: var(--color-text-secondary);
+}
+
+.ship-detail__cancel-planet:hover {
+  border-color: var(--color-text-main);
+  color: var(--color-text-main);
+  background: transparent;
+  box-shadow: none;
+}
+
+// Conquered Planets List
+.ship-detail__planets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ship-detail__no-planets {
+  text-align: center;
+  padding: 3rem;
+  color: var(--color-text-secondary);
+}
+
+.ship-detail__planet {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-soft);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease;
+}
+
+.ship-detail__planet--mine {
+  border-color: var(--color-accent-primary);
+  background: rgba(100, 100, 100, 0.05); /* Un gris más oscuro para el fondo */
+}
+
+.ship-detail__planet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.ship-detail__planet-info {
+  flex: 1;
+}
+
+.ship-detail__planet-name {
+  font-weight: 600;
+  color: var(--color-text-main);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.ship-detail__planet-badge {
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--color-accent-primary);
+  color: white;
+  letter-spacing: 0.05em;
+}
+
+.ship-detail__planet-actions-btn {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ship-detail__planet-edit,
+.ship-detail__planet-delete {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-border-soft);
+  background: var(--color-bg-main);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ship-detail__planet-edit:hover {
+  border-color: var(--color-accent-primary);
+  background: rgba(100, 100, 100, 0.1);
+  transform: none;
+  box-shadow: none;
+}
+
+.ship-detail__planet-delete:hover {
+  border-color: #dc3545;
+  background: rgba(220, 53, 69, 0.1);
+  transform: none;
+  box-shadow: none;
+}
+
+.ship-detail__planet-author {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.ship-detail__planet-notes {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+}
+
+.ship-detail__planet-date {
+  font-size: 0.85rem;
+  color: var(--color-text-disabled);
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .ship-detail__hero-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ship-detail__poster {
+    width: 250px;
+  }
+
+  .ship-detail__title {
+    font-size: 2rem;
+  }
+
+  .ship-detail__meta {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .ship-detail__header-content {
+    flex-wrap: wrap;
+  }
+
+  .ship-detail__nav {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
